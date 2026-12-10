@@ -52,7 +52,7 @@
     <p id="erro"></p>
   </form>
   <form id="trocar" hidden>
-    <p style="margin:0;width:100%">Escolha o seu código de 4 dígitos (substitui o que recebeu).</p>
+    <p style="margin:0;width:100%">A lista de atalhos mudou (entrou o Correio). Escolha um código novo de 4 dígitos, diferente do actual, para a página ser cifrada de novo.</p>
     <input id="novo1" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required aria-label="Código novo">
     <input id="novo2" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required aria-label="Repetir">
     <button>Mudar</button>
@@ -64,7 +64,7 @@
 </main>
 <script>
   // Os atalhos vão cifrados; o código de 4 dígitos dá a chave (PBKDF2 + AES-GCM, tudo neste browser).
-  const COFRE = {"sal": "uUmXKNLwPaNYdO1s2tkvlw==", "iv": "rs/L3Y3RnC7uFsVP", "it": 1000000, "dados": "oFI5zhLBmfMHiGZWtOmmyP6yEzU7DQ7o5Ui5ZSCRtD3p+UyTjAzGQ0dLNjcWBI0jPcrbqx0qbdl+wEElRvze54rxULtw9pLJd1pQjLNJUXppPF7gia5zC2wW89CieK5PFAknODXdqVHiYo31WW+whQwV8mY4lgdlWVIuma6USCr/zISKq7iNDi+zcAR3UeGYr4w0WQ+0xR++/vGd9nRP7aKDevjQaUbjBz7Cm7vIawk2KgXUP1YLm3aIbxLB5yzQ7LBCm8uIaIskoo4m35vfxNHfE8fecq8Jlv0pivgtNBBFdoozEcnxHPef/mdvPMrWQ+Nsu1gc2GJ+Rx+zC01Od85NFUiwdJ8djEA1ElBGLwE+ZgLSMH7eR4Z71tIN1K/hga9GY5Pe6ipIu0TsABaP3W+gF0294Sa2xUyDT+d5CGbiZYvVTtXKy/9AaLyvuJtFLEY+Sz3BLuU4l2CNnKtVwED6MH0TCnrThiJm2YL7doxYHUo4WW593Ty6twd9utvOzzTJdzoTLGZwoVLAzitcBqtK7dJRJb0fTkYE62y4uqiJFeGSXbCURaRxl/eZXNLpFXHQTfMSSuCmkPKrrfQuZwLz+kzetbTlGPaMylUnFsP2V/I8EjH+KJbnL1T67MlPhcs0Vx+ERyuUyNJy++hmBUkBUEh78KPUa9llOsrJ2nAYk7yDusSUQzpCfJH3KnQ0r8Ljmp3DWZMFtJkhvfs2n5Vrs6Pjjtf+JrsZR8PGrs2RdjLUlkAmKdtm5rx+heLSyM1g1kuqnqYsBFdC2N6wYQMOj6e+CwHY+Yjv66KNxcutHi3TZ/S1/uc+W6LQTGRohC/4okJU18r914Y8MgBOtadzjAmf/lrflMaHKZNhbFHVvMwypdHvBoV3VOSO8wpjQp/I+JpBVbFNYYWWUxpiClyEmANFcyxogwIg/mX8LYlLLzHyIaDec5IjUCQJkClXkYifDJlyTj/wjn3cmNUF82+FBCKQWCFOGzbmA55Geb0xc6OywWdyPwucd9hsuHOYblfo23lnn4CcwfMvB//8s8Ruk7rYi12urx5lrtY=", "trocar": false};
+  const COFRE = {"sal": "uUmXKNLwPaNYdO1s2tkvlw==", "iv": "rs/L3Y3RnC7uFsVP", "it": 1000000, "dados": "oFI5zhLBmfMHiGZWtOmmyP6yEzU7DQ7o5Ui5ZSCRtD3p+UyTjAzGQ0dLNjcWBI0jPcrbqx0qbdl+wEElRvze54rxULtw9pLJd1pQjLNJUXppPF7gia5zC2wW89CieK5PFAknODXdqVHiYo31WW+whQwV8mY4lgdlWVIuma6USCr/zISKq7iNDi+zcAR3UeGYr4w0WQ+0xR++/vGd9nRP7aKDevjQaUbjBz7Cm7vIawk2KgXUP1YLm3aIbxLB5yzQ7LBCm8uIaIskoo4m35vfxNHfE8fecq8Jlv0pivgtNBBFdoozEcnxHPef/mdvPMrWQ+Nsu1gc2GJ+Rx+zC01Od85NFUiwdJ8djEA1ElBGLwE+ZgLSMH7eR4Z71tIN1K/hga9GY5Pe6ipIu0TsABaP3W+gF0294Sa2xUyDT+d5CGbiZYvVTtXKy/9AaLyvuJtFLEY+Sz3BLuU4l2CNnKtVwED6MH0TCnrThiJm2YL7doxYHUo4WW593Ty6twd9utvOzzTJdzoTLGZwoVLAzitcBqtK7dJRJb0fTkYE62y4uqiJFeGSXbCURaRxl/eZXNLpFXHQTfMSSuCmkPKrrfQuZwLz+kzetbTlGPaMylUnFsP2V/I8EjH+KJbnL1T67MlPhcs0Vx+ERyuUyNJy++hmBUkBUEh78KPUa9llOsrJ2nAYk7yDusSUQzpCfJH3KnQ0r8Ljmp3DWZMFtJkhvfs2n5Vrs6Pjjtf+JrsZR8PGrs2RdjLUlkAmKdtm5rx+heLSyM1g1kuqnqYsBFdC2N6wYQMOj6e+CwHY+Yjv66KNxcutHi3TZ/S1/uc+W6LQTGRohC/4okJU18r914Y8MgBOtadzjAmf/lrflMaHKZNhbFHVvMwypdHvBoV3VOSO8wpjQp/I+JpBVbFNYYWWUxpiClyEmANFcyxogwIg/mX8LYlLLzHyIaDec5IjUCQJkClXkYifDJlyTj/wjn3cmNUF82+FBCKQWCFOGzbmA55Geb0xc6OywWdyPwucd9hsuHOYblfo23lnn4CcwfMvB//8s8Ruk7rYi12urx5lrtY=", "trocar": true};
   const MUDAR = "https://marcalozen.tail37d5e2.ts.net/janela/atalhos/codigo";
   const de64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
